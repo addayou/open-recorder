@@ -1,0 +1,47 @@
+name: Build Windows installer
+
+# Produces a real Windows installer without needing a Windows machine locally.
+# electron-builder cannot cross-compile its Windows target from macOS, so the
+# only reliable alternative to owning a PC is GitHub's Windows runner.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build renderer and main bundles
+        run: npm run build
+
+      - name: Verify the encode pipeline
+        run: npm run verify:pipeline
+
+      - name: Package Windows installer
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-recorder-windows-x64
+          path: |
+            release/*.exe
+            release/*.blockmap
+          if-no-files-found: error
+          retention-days: 30

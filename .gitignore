@@ -1,0 +1,26 @@
+node_modules/
+out/
+release/
+*.tsbuildinfo
+
+# verification artifacts
+verify-output.mp4
+.verify-runner.cjs
+.verify-page.html
+.verify-probe.bundle.js
+
+.DS_Store
+.verify-region-runner.cjs
+.verify-overlay-runner.cjs
+.verify-dc-runner.cjs
+.dc-probe.bundle.js
+.dc-page.html
+.verify-frames-runner.cjs
+.diagnose-runner.cjs
+.diagnose-frames-runner.cjs
+.diagnose-source-runner.cjs
+.diagnose-window-runner.cjs
+.diagnose-audio-runner.cjs
+.verify-recording-runner.cjs
+.recording-probe.bundle.js
+.recording-page.html
